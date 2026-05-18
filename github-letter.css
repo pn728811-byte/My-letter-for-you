@@ -1,0 +1,159 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  width:100%;
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#f5e7d2;
+  font-family: 'Times New Roman', serif;
+}
+
+/* nền */
+.container{
+  position:relative;
+  width:100%;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* phong bì */
+.envelope{
+  position:relative;
+  width:340px;
+  height:220px;
+  cursor:pointer;
+  transition:1s;
+}
+
+/* mặt sau */
+.back{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:#d8b38c;
+  border-radius:10px;
+  z-index:1;
+}
+
+/* nắp thư */
+.top{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:110px;
+  background:#c89b72;
+  clip-path: polygon(0 0, 50% 100%, 100% 0);
+  transform-origin:top;
+  transition:1s ease;
+  z-index:5;
+}
+
+/* mặt trước */
+.front{
+  position:absolute;
+  bottom:0;
+  width:100%;
+  height:100%;
+  background:#e0bc97;
+  clip-path: polygon(0 100%, 0 35%, 50% 70%, 100% 35%, 100% 100%);
+  z-index:4;
+  border-radius:10px;
+}
+
+/* lá thư */
+.letter{
+  position:absolute;
+  width:90%;
+  height:90%;
+  left:50%;
+  bottom:0;
+  transform:translateX(-50%);
+  transition:1.2s ease;
+  z-index:2;
+}
+
+/* giấy */
+.paper{
+  width:100%;
+  height:100%;
+  background-size:100% 40px;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      #f8f1df 0px,
+      #f8f1df 30px,
+      #b9b0a1 31px
+    );
+    
+  border-left:2px solid rgba(0,0,0,0.2);
+
+  padding:40px 25px;
+
+  overflow-y:auto;
+
+  border-radius:8px;
+
+  box-shadow:
+    0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* thanh scroll đẹp hơn */
+.paper::-webkit-scrollbar{
+  width:6px;
+}
+
+.paper::-webkit-scrollbar-thumb{
+  background:#999;
+  border-radius:10px;
+}
+
+/* nội dung */
+.text{
+  color:#333;
+  font-size:13px;
+  line-height:28px;
+  white-space:pre-wrap;
+
+  font-family:'Sacramento', cursive;
+  font-weight:400;
+  letter-spacing:0.5px;
+}
+
+/* mở nắp thư */
+.envelope.open .top{
+  transform:rotateX(180deg);
+  opacity:0;
+}
+
+/* ẩn phong bì */
+.envelope.open .front,
+.envelope.open .back{
+  opacity:0;
+  transition:1s;
+}
+
+/* lá thư bay ra giữa màn hình */
+.envelope.open .letter{
+  position:fixed;
+  top:50%;
+  left:50%;
+  width:80vw;
+  max-width:900px;
+  height:90vh;
+
+  transform:translate(-50%, -50%) scale(1);
+
+  z-index:999;
+
+  transition:1.5s ease;
+}
